@@ -44,9 +44,8 @@ An earlier environment raised `AttributeError: 'csr_matrix' object has no attrib
 ## Evidence and reports
 
 - `reports/ELASTIC_NET_GAM_BENCHMARK.md`
-- `reports/ELASTIC_NET_GAM_BENCHMARK.pdf`
 
-The report includes model expectations, observed test and CV results, target validation, compatibility notes, and limitations.
+The Markdown report includes model expectations, observed test and CV results, target validation, compatibility notes, and limitations. A PDF companion is supplied with this research handoff.
 
 ## Next steps
 
