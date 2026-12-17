@@ -1,7 +1,10 @@
-numpy>=1.24
+# Tested dependency constraints for the Elastic Net + GAM benchmark.
+# Runtime used for the reported local run: Python 3.12.10
+numpy>=2.5.5,<2.6.0
 pandas>=2.0
 scikit-learn>=1.3
-scipy>=1.10
+scipy>=1.16.3,<1.17
 matplotlib>=3.7
 requests>=2.31
 pytest>=7.0
+pygam==0.12.0
