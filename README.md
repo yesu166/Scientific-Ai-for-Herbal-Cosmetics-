@@ -28,8 +28,9 @@ The log-target Elastic Net has the lowest test MAE. The raw-target Elastic Net h
 ## Research reports
 
 - [Elastic Net and GAM benchmark report (Markdown)](reports/ELASTIC_NET_GAM_BENCHMARK.md)
-- [Elastic Net and GAM benchmark report (PDF)](reports/ELASTIC_NET_GAM_BENCHMARK.pdf)
 - [Research status and evidence log](reports/RESEARCH_STATUS.md)
+
+A PDF companion to the Markdown report is supplied with this research handoff.
 
 ## Software compatibility
 
