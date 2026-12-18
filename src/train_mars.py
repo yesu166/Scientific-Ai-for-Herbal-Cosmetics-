@@ -57,6 +57,7 @@ def curve_arrays(value):
 
 def main():
     OUT.mkdir(parents=True,exist_ok=True)
+    PROCESSED.mkdir(parents=True,exist_ok=True)
     raw=json.loads(download().read_text(encoding="utf-8"))
     if not isinstance(raw,list): raise RuntimeError("Unexpected dataset root; expected a list.")
     rows=[]; skipped={"not_stable":0,"missing_features":0,"missing_curve":0,"rate_outside_curve":0}
@@ -77,6 +78,7 @@ def main():
     if len(data)!=294:
         raise RuntimeError(f"Expected 294 validated rheology rows but reconstructed {len(data)}. Skips={skipped}. Stop to avoid a mismatched benchmark.")
     data.to_csv(OUT/"mars_model_dataset.csv",index=False)
+    data.to_csv(PROCESSED/"cleaned_rheology_294.csv",index=False)
     X=data[FEATURES].astype(float); y=data["Viscosity_at_100_s-1"].to_numpy()
     ids=data["ID"].astype(str).to_numpy()
     Xtr,Xte,ytr,yte,idtr,idte=train_test_split(X,y,ids,test_size=TEST_SIZE,random_state=SEED,shuffle=True)
@@ -147,6 +149,7 @@ def main():
       "- Dataset scope is shampoo/rinse-off surfactant formulations, not herbal/botanical formulations.",
       "- This dataset does not establish long-term shelf stability, product safety, efficacy or causal ingredient effects.",
       "","## Reproducibility",
+      "- Cleaned modelling dataset: data/processed/cleaned_rheology_294.csv (also mirrored in results/mars/).",
       "- Exact runtime versions and model settings: mars_environment_and_protocol.json.",
       "- Predictions, fold metrics, basis summaries and serialized models are stored in this directory.",""]
     (OUT/"MARS_BENCHMARK.md").write_text("\n".join(report),encoding="utf-8")
