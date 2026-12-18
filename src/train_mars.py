@@ -1,3 +1,4 @@
+"""Reproducible MARS benchmark entry point; executed by GitHub Actions."""
 from __future__ import annotations
 import json, platform, sys
 from pathlib import Path
