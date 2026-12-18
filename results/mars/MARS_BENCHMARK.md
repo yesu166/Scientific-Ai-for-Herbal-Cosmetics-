@@ -51,5 +51,6 @@
 - This dataset does not establish long-term shelf stability, product safety, efficacy or causal ingredient effects.
 
 ## Reproducibility
+- Cleaned modelling dataset: data/processed/cleaned_rheology_294.csv (also mirrored in results/mars/).
 - Exact runtime versions and model settings: mars_environment_and_protocol.json.
 - Predictions, fold metrics, basis summaries and serialized models are stored in this directory.
