@@ -1,6 +1,6 @@
 # Scientific AI for Herbal Cosmetics
 
-**Research status:** Initial Elastic Net and Generalized Additive Model (GAM) viscosity benchmark completed on a published shampoo/rinse-off formulation dataset. Full reconstruction validation passed for the 294 processed rheology targets.
+**Research status:** Elastic Net, Generalized Additive Model (GAM), and custom MARS viscosity benchmarks completed on a published shampoo/rinse-off formulation dataset. Full reconstruction validation passed for the 294 processed rheology targets.
 
 > **Dataset scope:** The current benchmark data are shampoo/rinse-off surfactant formulations, not herbal or botanical cosmetic formulations. Results are exploratory and must not be presented as validation of herbal formulations, ingredient safety, efficacy, compatibility, or shelf stability.
 
@@ -16,7 +16,7 @@ The target is `Viscosity_at_100_s-1`, derived from the original rheology curves 
 | GAM | Log | 152.8103 | 401.6278 | -0.7017 |
 | Median baseline | Raw | 135.1121 | 334.8070 | -0.1826 |
 
-The log-target Elastic Net has the lowest test MAE. The raw-target Elastic Net has the lowest test RMSE and highest test R2 among the four fitted configurations. All four mean training-only cross-validation R2 values are negative, so generalization remains weak and further validation is required.
+The log-target Elastic Net has the lowest test MAE. The raw-target Elastic Net has the lowest test RMSE and highest test R2 among the fitted models. MARS raw-target results improved test RMSE and R2 over the median baseline, but its test MAE was worse than that baseline; MARS log-target performance was poor. MARS mean training-only CV R2 was strongly negative in both target modes, indicating unstable generalization. All results remain exploratory.
 
 ## Data validation
 
@@ -28,7 +28,7 @@ The log-target Elastic Net has the lowest test MAE. The raw-target Elastic Net h
 ## Research reports
 
 - [Elastic Net and GAM benchmark report (Markdown)](reports/ELASTIC_NET_GAM_BENCHMARK.md)
-- [Research status and evidence log](reports/RESEARCH_STATUS.md)
+- [MARS benchmark report, exact settings and results](results/mars/MARS_BENCHMARK.md)\n- [MARS training script](src/train_mars.py)\n- [Research status and evidence log](reports/RESEARCH_STATUS.md)
 
 A PDF companion to the Markdown report is supplied with this research handoff.
 
@@ -42,7 +42,7 @@ See `requirements.txt` for the compatible dependency constraints. Exact scikit-l
 
 1. Tune model hyperparameters using training-only cross-validation; do not tune against the 59-row holdout.
 2. Investigate errors in the high-viscosity tail.
-3. Run MARS under the same split and evaluation policy, then create a consolidated three-model comparison.
+3. Investigate MARS's unstable cross-validation performance and tune its complexity only within training folds; keep the test set untouched.
 4. Check target coverage and class balance before extending to turbidity or stability prediction.
 5. Obtain and validate botanical/herbal cosmetic formulation data before extending claims to herbal products.
 
