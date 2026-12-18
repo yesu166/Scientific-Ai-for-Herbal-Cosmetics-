@@ -2,7 +2,7 @@
 
 ## Current status
 
-The initial real-data viscosity benchmark for Elastic Net and GAM is complete in the local research environment. Four configurations were run: Elastic Net raw target, Elastic Net log target, GAM raw target, and GAM log target. The experiment used 294 measured rheology formulations, 18 ingredient predictors, an 80/20 train-test split (235/59, random_state=42), and five-fold cross-validation on training data only.
+The real-data viscosity benchmarks for Elastic Net, GAM, and custom MARS are complete. Elastic Net/GAM were run in the local research environment; MARS was executed on a GitHub Actions hosted runner and its outputs were committed to the repository. Four configurations were run: Elastic Net raw target, Elastic Net log target, GAM raw target, and GAM log target. The experiment used 294 measured rheology formulations, 18 ingredient predictors, an 80/20 train-test split (235/59, random_state=42), and five-fold cross-validation on training data only.
 
 The full processed-target validation is complete: all 294 viscosity-at-100-s^-1 targets were reconstructed from the original JSON rheology curves using log-log interpolation at 100 s^-1 within the validation tolerance. There were zero mismatches and zero missing/invalid curves.
 
@@ -24,7 +24,7 @@ The full processed-target validation is complete: all 294 viscosity-at-100-s^-1 
 | GAM | Log | 152.8103 | 401.6278 | -0.7017 |
 | Median baseline | Raw | 135.1121 | 334.8070 | -0.1826 |
 
-Training-only CV mean R2 values were -0.2659 (Elastic Net raw), -0.0455 (Elastic Net log), -0.5806 (GAM raw), and -0.1505 (GAM log). All are negative, indicating that generalization is not yet reliable. Log Elastic Net produced the best test and CV MAE; raw Elastic Net produced the best test RMSE and R2 among fitted models. These are different optimization priorities, not one universally best model.
+Training-only CV mean R2 values were -0.2659 (Elastic Net raw), -0.0455 (Elastic Net log), -0.5806 (GAM raw), and -0.1505 (GAM log). All are negative, indicating that generalization is not yet reliable. Log Elastic Net produced the best test and CV MAE; raw Elastic Net produced the best test RMSE and R2 among fitted models. These are different optimization priorities, not one universally best model. MARS raw achieved test MAE 144.9516, RMSE 278.8930, and R2 0.1794; MARS log achieved MAE 173.7185, RMSE 403.2254, and R2 -0.7153. MARS training-only CV mean R2 was -4.1819 (raw) and -3.9172 (log), with large fold variation. The raw MARS model improved RMSE/R2 over the median baseline but had worse MAE; log MARS was weaker than the baseline on all three test metrics.
 
 ## Model configurations
 
@@ -43,7 +43,7 @@ An earlier environment raised `AttributeError: 'csr_matrix' object has no attrib
 
 ## Evidence and reports
 
-- `reports/ELASTIC_NET_GAM_BENCHMARK.md`
+- `reports/ELASTIC_NET_GAM_BENCHMARK.md`\n- `results/mars/MARS_BENCHMARK.md`\n- `results/mars/mars_environment_and_protocol.json`\n- `src/train_mars.py` and `.github/workflows/mars-benchmark.yml`
 
 The Markdown report includes model expectations, observed test and CV results, target validation, compatibility notes, and limitations. A PDF companion is supplied with this research handoff.
 
@@ -52,7 +52,7 @@ The Markdown report includes model expectations, observed test and CV results, t
 1. Capture exact dependencies in a lockfile/environment export.
 2. Tune Elastic Net and GAM with training-only cross-validation.
 3. Investigate the high-viscosity tail without deleting valid records solely to improve metrics.
-4. Run MARS under the same split and evaluation policy.
+4. Investigate MARS's unstable cross-validation performance and tune its complexity only within training folds; do not tune against the 59-row holdout.
 5. Inspect target availability before modelling turbidity or stability.
 6. Validate on actual botanical/herbal formulations before claiming herbal-cosmetics performance.
 
