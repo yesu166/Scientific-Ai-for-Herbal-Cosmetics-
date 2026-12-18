@@ -1,0 +1,65 @@
+{
+  "python": "3.12.16",
+  "platform": "Linux-7.0.0-1024-azure-x86_64-with-glibc2.43",
+  "numpy": "2.5.5",
+  "pandas": "3.1.2",
+  "scikit_learn": "1.10.0",
+  "joblib": "1.6.0",
+  "raw_records": 812,
+  "model_rows": 294,
+  "train_rows": 235,
+  "test_rows": 59,
+  "features": [
+    "Texapon SB 3 KC",
+    "Plantapon ACG 50",
+    "Plantapon LC 7",
+    "Plantacare 818",
+    "Plantacare 2000",
+    "Dehyton MC",
+    "Dehyton PK 45",
+    "Dehyton ML",
+    "Dehyton AB 30",
+    "Plantapon Amino SCG-L",
+    "Plantapon Amino KG-L",
+    "Dehyquart A-CA",
+    "Luviquat Excellence",
+    "Dehyquart CC6",
+    "Dehyquart CC7 Benz",
+    "Salcare Super 7",
+    "Arlypon F",
+    "Arlypon TT"
+  ],
+  "target": "Viscosity_at_100_s-1",
+  "target_generation": "log-log interpolation at 100 s^-1, no extrapolation",
+  "split": {
+    "test_size": 0.2,
+    "random_state": 42,
+    "shuffle": true
+  },
+  "cross_validation": {
+    "method": "KFold",
+    "splits": 5,
+    "shuffle": true,
+    "random_state": 42,
+    "scope": "training data only"
+  },
+  "mars_parameters": {
+    "max_terms": 10,
+    "max_interaction": 2,
+    "penalty": 3.0,
+    "knot_quantiles": [
+      0.2,
+      0.4,
+      0.6,
+      0.8
+    ],
+    "min_samples_leaf": 8
+  },
+  "skipped_records": {
+    "not_stable": 518,
+    "missing_features": 0,
+    "missing_curve": 0,
+    "rate_outside_curve": 0
+  },
+  "postprocessing": "Primary predictions clipped at zero; unconstrained predictions retained separately."
+}
