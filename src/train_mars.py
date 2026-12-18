@@ -11,6 +11,7 @@ from mars import MARSRegressor
 ROOT = Path(__file__).resolve().parents[1]
 RAW_DIR = ROOT / "data" / "raw"
 OUT = ROOT / "results" / "mars"
+PROCESSED = ROOT / "data" / "processed"
 RAW = RAW_DIR / "LiquidFormulationsDataset_2023.json"
 COLLECTION = "7132624"
 FEATURES = ["Texapon SB 3 KC","Plantapon ACG 50","Plantapon LC 7","Plantacare 818","Plantacare 2000","Dehyton MC","Dehyton PK 45","Dehyton ML","Dehyton AB 30","Plantapon Amino SCG-L","Plantapon Amino KG-L","Dehyquart A-CA","Luviquat Excellence","Dehyquart CC6","Dehyquart CC7 Benz","Salcare Super 7","Arlypon F","Arlypon TT"]
